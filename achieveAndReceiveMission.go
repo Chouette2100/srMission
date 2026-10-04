@@ -101,6 +101,7 @@ func achieveAndReceiveMission(page *rod.Page, themaID string) (err error) {
 
 	// theme.ID == "Daily" && op.ID == "completed" の場合にtrueにする。
 	// これがtrueの場合はDailyミッションは実質終了している(報酬は受け取っていない場合もある)
+	// つまり`bend==true`であれば、view20の報酬をすべて受け取ることができる。
 	bend := false
 
 	theme, ok := themaList[themaID]
@@ -139,6 +140,7 @@ func achieveAndReceiveMission(page *rod.Page, themaID string) (err error) {
 	sb.Grow(len(theme.Missions))
 	i := 0
 	for ; i < len(theme.Missions); i++ {
+		// ミッションを構成するタスクを一つずつ処理する
 		// sleep(1.0)
 		selector = theme.Missions[i].Selector
 		op := theme.Missions[i]
@@ -197,7 +199,7 @@ func achieveAndReceiveMission(page *rod.Page, themaID string) (err error) {
 				}
 				// log.Printf("%s-%d(%s): %d(+%d)/%d\n", theme.ID, i, op.ID, ano, rno, tno)
 				if bviews20 {
-					sb.WriteString(fmt.Sprintf("[%02d|%02d]", ano, tno))
+					sb.WriteString(fmt.Sprintf("[%02d|%02d]", ano, rno))
 				} else {
 					sb.WriteString(fmt.Sprintf("[%02d]", ano))
 				}
@@ -286,11 +288,13 @@ func achieveAndReceiveMission(page *rod.Page, themaID string) (err error) {
 			if !breceived {
 				comment := missionCommentText(op)
 				if comment != "nil" && !bcomment {
+					// コメントを送信するタスクであり、今回のミッション遂行でまだコメントを送信していない場合
 					// sleep(1.0)
 					sendComment(page, comment)
 					bcomment = true
 				}
 				if op.Gift > 0 && !bgift {
+					// ギフトを送信するタスクであり、今回のミッション遂行でまだギフトを送信していない場合
 					// sleep(1.0)
 					if op.GiftType != "StarsAndSeeds" {
 						err = throwGift(page, op.GiftType, fmt.Sprintf("%d", op.Gift))

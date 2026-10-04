@@ -139,6 +139,8 @@ func throwGift(page *rod.Page, giftID string, count string) error {
 		return fmt.Errorf("failed to click button for gift %s with count %s: %w", giftID, count, err)
 	}
 
+	// まとめて投げていいか？があれば確認する。
+	sleep(0.5)
 	cfm, err := page.Timeout(5 * time.Second).Element(".st-bulk_gift_confirm_modal__submit")
 	if err != nil {
 		return fmt.Errorf("confirm button not found %s: %w", giftID, err)
@@ -149,5 +151,6 @@ func throwGift(page *rod.Page, giftID string, count string) error {
 	if err := cfm.Click(proto.InputMouseButtonLeft, 1); err != nil {
 		return fmt.Errorf("failed to click confirm button for gift %s: %w", giftID, err)
 	}
+	sleep(0.5)
 	return nil
 }

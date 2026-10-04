@@ -126,8 +126,8 @@ func viewRoom(
 
 		// position: fixed にして画面座標ベースで配置
 		elt.style.position = 'fixed';
-		elt.style.top = (rect.top - 400) + 'px';
-		elt.style.left = (rect.left - 400) + 'px';
+		elt.style.top = (rect.top - 450) + 'px';
+		elt.style.left = (rect.left - 500) + 'px';
 
 		// bottom/right が設定されている場合を考慮して解除
 		elt.style.right = 'auto';
@@ -164,13 +164,14 @@ func viewRoom(
 		log.Printf("Error: failed to move the comment box: %v\n", err)
 	}
 
+	// roomの持つミッションを構成するタスクを実行する
 	err = achieveAndReceiveMission(page, mission)
 	if err != nil {
 		return fmt.Errorf("achieveAndReceiveMission: %w", err)
 	}
 
 	// コメント投稿を行う
-	sendComment(page, comment)
+	// sendComment(page, comment)
 
 	// 視聴時間が経過するまで待機
 	time.Sleep(time.Until(ttime))
