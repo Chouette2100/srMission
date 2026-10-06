@@ -255,3 +255,26 @@ themes:
         reward_mode: none
         gift_type: "3001564"
         gift: 1
+
+  - id: happy_omedetai_2026
+    type: event
+    order: 5
+    name: 限定お祝いミッション
+    missions:
+      - id: view-30-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(1)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: view-20-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(2)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: view-10-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(3)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: gift-1
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(4)"
+        reward_mode: none
+        gift_type: "3000606" # 風船クマ(500G)
+        gift: 1
