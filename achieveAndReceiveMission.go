@@ -309,11 +309,16 @@ func achieveAndReceiveMission(page *rod.Page, themaID string) (err error) {
 						if err != nil {
 							log.Printf("Error checking gift inventory: %v\n", err)
 						} else {
-							err = throwGift(page, giftlist[0].Name, fmt.Sprintf("%d", op.Gift))
-							if err != nil {
-								log.Printf("Error throwing gift: %v\n", err)
+							order := buildGiftThrowOrder(giftlist)
+							if len(order) == 0 {
+								log.Printf("No throwable gift order available for mission %d\n", i)
 							} else {
-								log.Printf("Gift %s thrown successfully for mission %d\n", giftlist[0].Name, i)
+								err = throwGiftByOrder(page, order, op.Gift)
+								if err != nil {
+									log.Printf("Error throwing gift: %v\n", err)
+								} else {
+									log.Printf("Gift order completed successfully for mission %d\n", i)
+								}
 							}
 						}
 					}

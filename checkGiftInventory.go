@@ -2,17 +2,104 @@ package main
 
 import (
 	"fmt"
-	"github.com/go-rod/rod"
-	"github.com/go-rod/rod/lib/proto"
 	"log"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/go-rod/rod"
+	"github.com/go-rod/rod/lib/proto"
 )
 
 type Gift struct {
 	Name  string
 	Count int
+}
+
+// buildGiftThrowOrderForTurns returns the order to throw gifts for a fixed
+// number of turns. Each returned entry stores the stock immediately before the
+// 10-unit throw, so the caller can use Name as the gift ID and Count as the
+// pre-throw quantity.
+func buildGiftThrowOrderForTurns(giftlist []Gift, turns int) []Gift {
+	if len(giftlist) == 0 || turns <= 0 {
+		return nil
+	}
+
+	work := make([]Gift, len(giftlist))
+	copy(work, giftlist)
+
+	plan := make([]Gift, 0, turns)
+	for len(plan) < turns {
+		bestIndex := -1
+		bestCount := -1
+		for i, gift := range work {
+			if gift.Count < 10 {
+				continue
+			}
+			if gift.Count > bestCount {
+				bestIndex = i
+				bestCount = gift.Count
+			}
+		}
+		if bestIndex < 0 {
+			break
+		}
+
+		current := work[bestIndex]
+		plan = append(plan, Gift{Name: current.Name, Count: current.Count})
+		work[bestIndex].Count -= 10
+	}
+
+	return plan
+}
+
+func buildGiftThrowOrder(giftlist []Gift) []Gift {
+	return buildGiftThrowOrderForTurns(giftlist, 10)
+}
+
+func buildGiftExtractionPlan(giftlist []Gift) []Gift {
+	return buildGiftThrowOrderForTurns(giftlist, 10)
+}
+
+func giftThrowBatchSizes(total int) []string {
+	if total <= 0 {
+		return nil
+	}
+	if total == 1 {
+		return []string{"1"}
+	}
+	if total%10 != 0 || total > 100 {
+		return nil
+	}
+
+	batches := make([]string, 0, total/10)
+	for i := 0; i < total/10; i++ {
+		batches = append(batches, "10")
+	}
+	return batches
+}
+
+func throwGiftByOrder(page *rod.Page, order []Gift, total int) error {
+	if len(order) == 0 {
+		return fmt.Errorf("gift order is empty")
+	}
+	if total <= 0 {
+		return nil
+	}
+
+	batches := giftThrowBatchSizes(total)
+	if len(batches) == 0 {
+		return fmt.Errorf("unsupported gift quantity: %d", total)
+	}
+
+	for i, batch := range batches {
+		giftID := order[i%len(order)].Name
+		if err := throwGift(page, giftID, batch); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func checkGiftInventory(page *rod.Page) (giftlist []Gift, err error) {
@@ -57,21 +144,19 @@ func checkGiftInventory(page *rod.Page) (giftlist []Gift, err error) {
 		}
 	}
 
-	// giftlist[]をCountの降順にソートする
-	for i := 0; i < len(giftlist)-1; i++ {
-		for j := 0; j < len(giftlist)-i-1; j++ {
-			if giftlist[j].Count < giftlist[j+1].Count {
-				giftlist[j], giftlist[j+1] = giftlist[j+1], giftlist[j]
-			}
-		}
-	}
+	// ここではブラウザの在庫読み取り結果そのものを返す。
+	// どの順番で投げるかは別の純粋関数 buildGiftThrowOrderForTurns() で決める。
+	sort.Slice(giftlist, func(i, j int) bool {
+		return giftlist[i].Count > giftlist[j].Count
+	})
 
 	for _, gift := range giftlist {
-		log.Printf("Gift ID: %s, Count: %d\n", gift.Name, gift.Count)
+		log.Printf("Inventory: Gift ID: %s, Count: %d\n", gift.Name, gift.Count)
 	}
 
 	return giftlist, nil
 }
+
 // 指定したセットのギフトを投げる
 func throwGift(page *rod.Page, giftID string, count string) error {
 
@@ -85,9 +170,9 @@ func throwGift(page *rod.Page, giftID string, count string) error {
 		"3000841", "3000842", "3000843", "3000844", "3000845":
 		// StarsAndSeeds
 		selector = fmt.Sprintf("li.gift div[gift_id=\"%s\"] button", giftID)
-	case "3001564","3001567":
+	case "3001564", "3001567":
 		// 文字ギフト
-		for i := 0; i <4; i++ {
+		for i := 0; i < 4; i++ {
 			findElementAndClick(page, ".st-gift_box .slider-next", 0.3, 0.0)
 		}
 		sleep(0.5)
