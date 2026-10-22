@@ -18,12 +18,24 @@ import (
 const (
 	adRewardPageURL     = "https://www.showroom-live.com/lottery/ad_reward"
 	remainCountSelector = ".reward-tap-content .reward-define-info > dd:nth-child(2)"
-	adCountSelectors    = ".ad-button-box .is-ad > dd:nth-child(2) > em:nth-child(1), .is-ad > dd:nth-child(2) > em:nth-child(1)"
+
+	// adCountSelectors    = ".ad-button-box .is-ad > dd:nth-child(2) > em:nth-child(1), .is-ad > dd:nth-child(2) > em:nth-child(1)"
+	adCountSelectors = ".is-ad > dd:nth-child(2) > em:nth-child(1)"
+
 	// rewardButtonSelector = ".reward-tap-content button.reward-score-circle:nth-child(2)"
-	rewardButtonSelector = "button.reward-score-circle.border-gradient"
-	adButtonSelector     = ".ad-button-box button.reward-score-circle:nth-child(1), .reward-tap-content button.reward-score-circle:nth-child(1)"
+	rewardButtonSelector = "button.reward-score-circle:nth-child(1)"
+
+	// adButtonSelector     = ".ad-button-box button.reward-score-circle:nth-child(1), .reward-tap-content button.reward-score-circle:nth-child(1)"
+	// adButtonSelector = "button.reward-score-circle:nth-child(1)"
+
+	adButtonSelector     = "dl.is-ad"
+
+	// adButtonSelector     = ".is-ad"
+	// adButtonSelector     = "div.reward-content > div > section > div > div.reward-buttons-content > div > div.ad-button-box > button"
+
 	// okButtonSelector     = ".modal.active .modal-actions > button:nth-child(2)"
 	okButtonSelector = "div.active.modal-wrapper > section > div.modal-actions > button:nth-child(2)"
+
 	// closeButtonSelector  = ".modal.active .close"
 	closeButtonSelector = "div.active.is-result.modal-wrapper > button"
 )
@@ -240,12 +252,30 @@ func watchAd(parentPage *rod.Page) (completed bool, err error) {
 	if err != nil {
 		return false, fmt.Errorf("failed to find watch ad button: %w", err)
 	}
-	if _, err = adButton.WaitInteractable(); err != nil {
+
+	if _, err = adButton.Timeout(10 * time.Second).WaitInteractable(); err != nil {
 		return false, fmt.Errorf("watch ad button not interactable: %w", err)
 	}
 	if err = adButton.Click(proto.InputMouseButtonLeft, 1); err != nil {
 		return false, fmt.Errorf("failed to click watch ad button: %w", err)
 	}
+
+	// if _, err = adButton.Timeout(10 * time.Second).WaitInteractable(); err != nil {
+	// 	return false, fmt.Errorf("watch ad button not interactable: %w", err)
+	// }
+	/*
+	sleep(2 * penaltyMultiplier)
+	if err = adButton.Hover(); err != nil {
+		return false, fmt.Errorf("failed to hover watch ad button: %w", err)
+	}
+	if err = parentPage.Mouse.Down(proto.InputMouseButtonLeft, 1); err != nil {
+		return false, fmt.Errorf("failed to press left mouse button on watch ad button: %w", err)
+	}
+	sleep(0.1)
+	if err = parentPage.Mouse.Up(proto.InputMouseButtonLeft, 1); err != nil {
+		return false, fmt.Errorf("failed to release left mouse button on watch ad button: %w", err)
+	}
+	*/
 
 	adPage, err := waitAdPageOpen()
 	if err != nil {

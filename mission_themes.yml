@@ -158,7 +158,7 @@ themes:
         selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(8)"
         progress_mode: achieve_text
         reward_mode: once
-        gift_type: starsAndSeeds
+        gift_type: StarsAndSeeds
         gift: 10
 
   - id: listenerupproject
@@ -278,3 +278,98 @@ themes:
         reward_mode: none
         gift_type: "3000606" # 風船クマ(500G)
         gift: 1
+
+
+  - id: halloween2026
+    type: discovery
+    order: 6
+    name: ハロウィン2026キャンペーン
+    missions:
+      - id: view-10-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(1)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: view-2dc-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(2)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: comment39-01
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(3)"
+        reward_mode: once
+        comment_mode: thanks39
+      - id: gift10-01
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(4)"
+        reward_mode: once
+        gift_type: "StarsAndSeeds"
+        gift: 10
+      - id: view-30dc
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(5)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: comment39-10
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(6)"
+        progress_mode: achieve_text
+        reward_mode: once
+        comment_mode: thanks39
+      - id: gift-1000-02
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(7)"
+        progress_mode: achieve_text
+        reward_mode: once
+        gift_type: "StarsAndSeeds"
+        gift: 20
+      - id: campaign-01
+        name: Campaign
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(8)"
+      - id: campaign-02
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(9)"
+      - id: campaign-03
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(10)"
+      - id: campaign-04
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(11)"
+      - id: campaign-05
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(12)"
+      - id: campaign-06
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(13)"
+      - id: campaign-07
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(14)"
+
+
+  - id: halloween2026-newcomer
+    type: newcomer
+    order: 7
+    name: ハロウィン2026新人ライバー応援ミッション
+    missions:
+      - id: view-01-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(1)"
+        reward_mode: once
+      - id: view-03-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(2)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: comment-03-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(3)"
+        progress_mode: achieve_text
+        reward_mode: once
+        comment_mode: thanks39
+      - id: gift-01-day
+        gift_type: "3001564"
+        gift: 1
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(4)"
+        reward_mode: once
+      - id: follow-03-event
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(5)"
+        progress_mode: achieve_text
+      - id: view-10-event
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(6)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: view-30-event
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(7)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: gift10-30-event
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(8)"
+        progress_mode: achieve_text
+        reward_mode: once
+        gift_type: StarsAndSeeds
+        gift: 10

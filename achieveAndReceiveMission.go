@@ -173,7 +173,11 @@ func achieveAndReceiveMission(page *rod.Page, themaID string) (err error) {
 				}
 				tgt, err := page.Timeout(10 * time.Second).Element(selectorTxt)
 				if err != nil {
-					return fmt.Errorf("failed to Elements(selector) for tgt %d[%s]: %w", i, selectorTxt, err)
+					// return fmt.Errorf("failed to Elements(selector) for tgt %d[%s]: %w", i, selectorTxt, err)
+					err = fmt.Errorf("failed to Elements(selector) for tgt %d[%s]: %w", i, selectorTxt, err)
+					log.Printf("Error: %v\n", err)
+					sb.WriteString("e")
+					continue
 				}
 				if _, err = tgt.WaitInteractable(); err != nil {
 					return fmt.Errorf("button not interactable: %w", err)
@@ -210,13 +214,18 @@ func achieveAndReceiveMission(page *rod.Page, themaID string) (err error) {
 				// 受け取り可能なボタンをクリックする処理
 				btn, err := page.Timeout(10 * time.Second).Element(selector + " .achieve-button")
 				if err != nil {
-					return fmt.Errorf("failed to find element for button %d: %w", i, err)
+					// return fmt.Errorf("failed to find element for button %d: %w", i, err)
+					err = fmt.Errorf("failed to find element for button %d: %w", i, err)
+					log.Printf("Error: %v\n", err)
+					sb.WriteString("e")
+					continue
 				}
 
 				// 各ボタンに対して状態を確認
 				if _, err = btn.WaitInteractable(); err != nil {
 					// return fmt.Errorf("btn not interactable: %w", err)
-					log.Printf("Button %d not interactable: %v\n", i, err)
+					err = fmt.Errorf("button %d not interactable: %w", i, err)
+					log.Printf("Error: %v\n", err)
 				}
 
 				classAttr, err := btn.Attribute("class")
