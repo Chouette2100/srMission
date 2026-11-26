@@ -373,3 +373,190 @@ themes:
         reward_mode: once
         gift_type: StarsAndSeeds
         gift: 10
+
+  - id: newliver2611
+    type: newcomer
+    order: 8
+    name: SW2026 新人ライバー応援キャンペーン
+    missions:
+      - id: view-01-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(1)"
+        reward_mode: once
+      - id: view-03-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(2)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: comment-03-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(3)"
+        progress_mode: achieve_text
+        reward_mode: once
+        comment_mode: thanks39
+      - id: giftWord-02-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(4)"
+        reward_mode: none
+        gift_type: "3001564"
+        gift: 1
+      - id: follow-03-event
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(5)"
+        progress_mode: achieve_text
+      - id: view-30
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(6)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: view-60
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(7)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: view-100
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(8)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: commnet-10
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(9)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: comment-20
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(10)"
+        progress_mode: achieve_text
+        reward_mode: once
+        comment_mode: thanks39
+      - id: comment-40
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(11)"
+        progress_mode: achieve_text
+        reward_mode: once
+        comment_mode: thanks39
+      - id: giftWord-15
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(12)"
+        reward_mode: none
+        gift_type: "3001564"
+        gift: 1
+      - id: giftWord-30
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(13)"
+        reward_mode: none
+        gift_type: "3001564"
+        gift: 1
+      - id: giftWord-50
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(14)"
+        reward_mode: none
+        gift_type: "3001564"
+        gift: 1
+
+  - id: sr13th
+    type: discovery
+    order: 9
+    name: SHOWROOM13周年キャンペーン
+    missions:
+      - id: view-10-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(1)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: view-2dc-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(2)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: comment39-01
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(3)"
+        reward_mode: once
+        comment_mode: thanks39
+      - id: gift10-01
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(4)"
+        reward_mode: once
+        gift_type: "StarsAndSeeds"
+        gift: 10
+      - id: view-30dc
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(5)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: comment39-10
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(6)"
+        progress_mode: achieve_text
+        reward_mode: once
+        comment_mode: thanks39
+      - id: gift-1000-02
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(7)"
+        progress_mode: achieve_text
+        reward_mode: once
+        gift_type: "StarsAndSeeds"
+        gift: 20
+      - id: campaign-01
+        name: Campaign
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(8)"
+      - id: campaign-02
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(9)"
+      - id: campaign-03
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(10)"
+      - id: campaign-04
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(11)"
+      - id: campaign-05
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(12)"
+      - id: campaign-06
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(13)"
+      - id: campaign-07
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(14)"
+
+  - id: listenerupproject_salon
+    type: event
+    order: 10
+    name: レインボースター
+    missions:
+      - id: completed
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(1)"
+        reward_mode: once
+      - id: gift-5words
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(2)"
+        gift_type: "3001567"
+        gift: 1
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: follow-03
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(3)"
+        reward_mode: once
+      - id: comment39-05
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(4)"
+        progress_mode: achieve_text
+        reward_mode: once
+        comment_mode: thanks39
+      - id: viewing
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(5)"
+        progress_mode: achieve_text
+        reward_mode: once
+
+  - id: sr13th-newcomer
+    type: newcomer
+    order: 11
+    name: 13周年新人ライバー応援ミッション
+    missions:
+      - id: view-01-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(1)"
+        reward_mode: once
+      - id: view-03-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(2)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: comment-03-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(3)"
+        progress_mode: achieve_text
+        reward_mode: once
+        comment_mode: thanks39
+      - id: gift-01-day
+        gift_type: "3001564"
+        gift: 1
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(4)"
+        reward_mode: once
+      - id: follow-03-event
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(5)"
+        progress_mode: achieve_text
+      - id: view-10-event
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(6)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: view-30-event
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(7)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: gift10-30-event
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(8)"
+        progress_mode: achieve_text
+        reward_mode: once
+        gift_type: StarsAndSeeds
+        gift: 10
