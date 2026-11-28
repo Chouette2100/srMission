@@ -22,16 +22,12 @@ const (
 	// adCountSelectors    = ".ad-button-box .is-ad > dd:nth-child(2) > em:nth-child(1), .is-ad > dd:nth-child(2) > em:nth-child(1)"
 	adCountSelectors = ".is-ad > dd:nth-child(2) > em:nth-child(1)"
 
-	// rewardButtonSelector = ".reward-tap-content button.reward-score-circle:nth-child(2)"
-	rewardButtonSelector = "button.reward-score-circle:nth-child(1)"
+	// 抽選ボタンは .reward-buttons-flex の直下、広告ボタンは .ad-button-box の直下にある。
+	// :nth-child は .ad-button-box 内にキャンペーンバッジの <p> が表示されると
+	// 位置が変わるため、親要素でスコープを切って指定する。
+	rewardButtonSelector = ".reward-buttons-flex > button.reward-score-circle"
 
-	// adButtonSelector     = ".ad-button-box button.reward-score-circle:nth-child(1), .reward-tap-content button.reward-score-circle:nth-child(1)"
-	// adButtonSelector = "button.reward-score-circle:nth-child(1)"
-
-	adButtonSelector     = "dl.is-ad"
-
-	// adButtonSelector     = ".is-ad"
-	// adButtonSelector     = "div.reward-content > div > section > div > div.reward-buttons-content > div > div.ad-button-box > button"
+	adButtonSelector = ".ad-button-box > button.reward-score-circle"
 
 	// okButtonSelector     = ".modal.active .modal-actions > button:nth-child(2)"
 	okButtonSelector = "div.active.modal-wrapper > section > div.modal-actions > button:nth-child(2)"
@@ -74,6 +70,22 @@ func viewReward(
 	// Vue SPA のレンダリングが落ち着くまで待つ。
 	if err = page.WaitIdle(5 * time.Second); err != nil {
 		log.Printf("viewReward: WaitIdle returned: %v\n", err)
+	}
+
+	// Chrome 157 + go-rod v0.116.2 の Element.Interactable() は、
+	// DOM.getNodeForLocation が返す「要素自身の ::before」を
+	// 「要素を覆う別要素」と誤判定し、WaitInteractable() が
+	// context deadline exceeded で失敗する。
+	// .border-gradient の装飾用疑似要素だけ、見た目を変えずに
+	// ヒットテストの対象外にする。
+	if _, err = page.Eval(`() => {
+		if (document.getElementById("sr-no-pseudo-hit")) return;
+		const style = document.createElement("style");
+		style.id = "sr-no-pseudo-hit";
+		style.textContent = ".border-gradient::before{pointer-events:none !important}";
+		document.head.appendChild(style);
+	}`); err != nil {
+		return fmt.Errorf("failed to disable pseudo-element hit test: %w", err)
 	}
 
 	adRetryCount := 0

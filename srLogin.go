@@ -323,7 +323,8 @@ func srLogin(
 		return fmt.Errorf("failed to wait page load: %w", err)
 	}
 
-	const myPageSelector = `#js-wrapper > div.pc-header > a:nth-child(6)`
+	// const myPageSelector = `#js-wrapper > div.pc-header > a:nth-child(6)`
+	const myPageSelector = `.pc-header-mypage-name` 
 	if _, myPageErr := page.Timeout(3 * time.Second).Element(myPageSelector); myPageErr == nil {
 		log.Printf("srLogin: already logged in\n")
 		return nil
