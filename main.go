@@ -84,10 +84,11 @@ import (
 000802 2026-10-22 .achieve-textがないミッションは.achieve-textがない場合はパスする（要検討）
 000803 2026-10-22 ミッションの受取ボタンが見つからない場合はパスする（要検討）
 000900 2026-11-28 「広告を見る」のボタンの上にある疑似要素（::before）を回避してクリックするように変更する。
+001000 2026-12-07 syncActiveButton()でMustLick()を使わず、WaitInteractable()とClick()を使うように変更する。
 
 */
 
-const Version = "000900"
+const Version = "001000"
 
 var Db *sql.DB
 var Dbmap *gorp.DbMap

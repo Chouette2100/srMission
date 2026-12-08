@@ -560,3 +560,53 @@ themes:
         reward_mode: once
         gift_type: StarsAndSeeds
         gift: 10
+
+  - id: newliver2612
+    type: newcomer
+    order: 12
+    name: 新人ライバー応援キャンペーン
+    missions:
+      - id: view-01-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(1)"
+        reward_mode: once
+      - id: view-03-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(2)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: comment-03-day
+        selector: ".missions > div:nth-child(4) > ol:nth-child(2) > li:nth-child(3)"
+        progress_mode: achieve_text
+        reward_mode: once
+        comment_mode: thanks39
+#      .missions > div:nth-child(5) > ol:nth-child(2) > li:nth-child(1)  前半
+#      .missions > div:nth-child(5) > ol:nth-child(4) > li:nth-child(1)  後半
+      - id: follow-10-event
+        selector: ".missions > div:nth-child(5) > ol:nth-child(2) > li:nth-child(1)"
+        progress_mode: achieve_text
+      - id: view-30-event
+        selector: ".missions > div:nth-child(5) > ol:nth-child(2) > li:nth-child(2)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: view-60-event
+        selector: ".missions > div:nth-child(5) > ol:nth-child(2) > li:nth-child(3)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: view-100-event
+        selector: ".missions > div:nth-child(5) > ol:nth-child(2) > li:nth-child(4)"
+        progress_mode: achieve_text
+        reward_mode: once
+      - id: comment-10-event
+        selector: ".missions > div:nth-child(5) > ol:nth-child(2) > li:nth-child(5)"
+        progress_mode: achieve_text
+        reward_mode: once
+        comment_mode: thanks39
+      - id: comment-20-event
+        selector: ".missions > div:nth-child(5) > ol:nth-child(2) > li:nth-child(6)"
+        progress_mode: achieve_text
+        reward_mode: once
+        comment_mode: thanks39
+      - id: comment-40-event
+        selector: ".missions > div:nth-child(5) > ol:nth-child(2) > li:nth-child(7)"
+        progress_mode: achieve_text
+        reward_mode: once
+        comment_mode: thanks39

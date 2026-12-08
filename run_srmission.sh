@@ -17,8 +17,9 @@ Defaults (from .vscode/launch.json):
 
 Environment defaults:
   SOPS_AGE_KEY_FILE=/home/chouette/.config/age/key2.txt
+  SR_TRACEBACK=1
   SR_HEADLESS=0
-	SR_USE_XVFB=0
+	SR_USE_XVFB=1
   SR_BROWSER_BIN=/etc/profiles/per-user/chouette/bin/google-chrome-stable
   SR_WEBGL_MODE=on
 	SR_CLEAN_JAR=0
